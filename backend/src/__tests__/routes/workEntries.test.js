@@ -585,4 +585,147 @@ describe('Work Entry Routes', () => {
       expect(response.body.message).toBe('Work entry updated successfully');
     });
   });
+
+  describe('POST /api/work-entries/:id/duplicate', () => {
+    const sourceEntry = {
+      client_id: 2,
+      user_email: 'test@example.com',
+      hours: 4.5,
+      description: 'Original work'
+    };
+
+    test('should duplicate work entry with today\'s date', async () => {
+      const today = new Date().toISOString().split('T')[0];
+
+      mockDb.get.mockImplementation((query, params, callback) => {
+        if (query.includes('JOIN clients')) {
+          callback(null, {
+            id: 42,
+            client_id: 2,
+            hours: 4.5,
+            description: 'Original work',
+            date: today,
+            client_name: 'Client B'
+          });
+        } else {
+          callback(null, sourceEntry);
+        }
+      });
+
+      mockDb.run.mockImplementation(function(query, params, callback) {
+        callback.call({ lastID: 42 }, null);
+      });
+
+      const response = await request(app).post('/api/work-entries/1/duplicate');
+
+      expect(response.status).toBe(201);
+      expect(response.body.message).toBe('Work entry duplicated successfully');
+      expect(response.body.workEntry).toEqual({
+        id: 42,
+        client_id: 2,
+        hours: 4.5,
+        description: 'Original work',
+        date: today,
+        client_name: 'Client B'
+      });
+
+      expect(mockDb.get).toHaveBeenNthCalledWith(
+        1,
+        expect.stringContaining('WHERE id = ? AND user_email = ?'),
+        [1, 'test@example.com'],
+        expect.any(Function)
+      );
+      expect(mockDb.run).toHaveBeenCalledWith(
+        expect.stringContaining('INSERT INTO work_entries'),
+        [2, 'test@example.com', 4.5, 'Original work', today],
+        expect.any(Function)
+      );
+      expect(mockDb.run.mock.calls[0][1][4]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(mockDb.get).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('JOIN clients'),
+        [42, 'test@example.com'],
+        expect.any(Function)
+      );
+    });
+
+    test('should return 404 if work entry not found', async () => {
+      mockDb.get.mockImplementation((query, params, callback) => {
+        callback(null, undefined);
+      });
+
+      const response = await request(app).post('/api/work-entries/999/duplicate');
+
+      expect(response.status).toBe(404);
+      expect(response.body).toEqual({ error: 'Work entry not found' });
+      expect(mockDb.run).not.toHaveBeenCalled();
+    });
+
+    test('should return 404 for another user\'s work entry', async () => {
+      // Query is scoped by user_email, so another user's entry yields no row
+      mockDb.get.mockImplementation((query, params, callback) => {
+        expect(params).toEqual([5, 'test@example.com']);
+        callback(null, undefined);
+      });
+
+      const response = await request(app).post('/api/work-entries/5/duplicate');
+
+      expect(response.status).toBe(404);
+      expect(response.body).toEqual({ error: 'Work entry not found' });
+      expect(mockDb.run).not.toHaveBeenCalled();
+    });
+
+    test('should return 400 for invalid work entry ID', async () => {
+      const response = await request(app).post('/api/work-entries/invalid/duplicate');
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({ error: 'Invalid work entry ID' });
+      expect(mockDb.get).not.toHaveBeenCalled();
+    });
+
+    test('should handle database error when fetching source entry', async () => {
+      mockDb.get.mockImplementation((query, params, callback) => {
+        callback(new Error('Database error'), null);
+      });
+
+      const response = await request(app).post('/api/work-entries/1/duplicate');
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({ error: 'Internal server error' });
+    });
+
+    test('should handle database error on insert', async () => {
+      mockDb.get.mockImplementation((query, params, callback) => {
+        callback(null, sourceEntry);
+      });
+
+      mockDb.run.mockImplementation((query, params, callback) => {
+        callback(new Error('Insert failed'));
+      });
+
+      const response = await request(app).post('/api/work-entries/1/duplicate');
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({ error: 'Failed to duplicate work entry' });
+    });
+
+    test('should handle error retrieving duplicated entry', async () => {
+      mockDb.get.mockImplementation((query, params, callback) => {
+        if (query.includes('JOIN clients')) {
+          callback(new Error('Retrieve failed'), null);
+        } else {
+          callback(null, sourceEntry);
+        }
+      });
+
+      mockDb.run.mockImplementation(function(query, params, callback) {
+        callback.call({ lastID: 42 }, null);
+      });
+
+      const response = await request(app).post('/api/work-entries/1/duplicate');
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({ error: 'Work entry duplicated but failed to retrieve' });
+    });
+  });
 });

@@ -28,6 +28,7 @@ import {
   Add as AddIcon,
   Edit as EditIcon,
   Delete as DeleteIcon,
+  ContentCopy as ContentCopyIcon,
 } from '@mui/icons-material';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
@@ -93,6 +94,17 @@ const WorkEntriesPage: React.FC = () => {
     onError: (err: unknown) => {
       const error = err as { response?: { data?: { error?: string } } };
       setError(error.response?.data?.error || 'Failed to delete work entry');
+    },
+  });
+
+  const duplicateMutation = useMutation({
+    mutationFn: (id: number) => apiClient.duplicateWorkEntry(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['workEntries'] });
+    },
+    onError: (err: unknown) => {
+      const error = err as { response?: { data?: { error?: string } } };
+      setError(error.response?.data?.error || 'Failed to duplicate work entry');
     },
   });
 
@@ -259,6 +271,16 @@ const WorkEntriesPage: React.FC = () => {
                             size="small"
                           >
                             <EditIcon />
+                          </IconButton>
+                          <IconButton
+                            onClick={() => duplicateMutation.mutate(entry.id)}
+                            color="primary"
+                            size="small"
+                            aria-label="Duplicate work entry"
+                            title="Duplicate with today's date"
+                            disabled={duplicateMutation.isPending}
+                          >
+                            <ContentCopyIcon />
                           </IconButton>
                           <IconButton
                             onClick={() => handleDelete(entry)}
