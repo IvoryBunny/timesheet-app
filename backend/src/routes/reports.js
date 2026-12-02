@@ -1,6 +1,7 @@
 const express = require('express');
 const { getDatabase } = require('../database/init');
 const { authenticateUser } = require('../middleware/auth');
+const { reportQuerySchema } = require('../validation/schemas');
 const createCsvWriter = require('csv-writer').createObjectCsvWriter;
 const PDFDocument = require('pdfkit');
 const path = require('path');
@@ -11,6 +12,46 @@ const router = express.Router();
 // All routes require authentication
 router.use(authenticateUser);
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Validate optional ?startDate / ?endDate query params (inclusive days).
+// work_entries.date is stored as integer epoch ms, so the range is returned in ms:
+// startMs is the start of startDate, endMs is the start of the day after endDate.
+// Returns null after sending a 400.
+function parseDateRange(req, res) {
+  const { error, value } = reportQuerySchema.validate(req.query);
+  if (error) {
+    res.status(400).json({
+      error: 'Invalid date range',
+      details: error.details.map(detail => detail.message)
+    });
+    return null;
+  }
+
+  const startMs = value.startDate ? value.startDate.getTime() : null;
+  const endMs = value.endDate ? value.endDate.getTime() + DAY_MS : null;
+
+  if (startMs !== null && endMs !== null && value.startDate > value.endDate) {
+    res.status(400).json({ error: 'startDate must be on or before endDate' });
+    return null;
+  }
+
+  return { startMs, endMs };
+}
+
+// Append optional date-range predicates to a work_entries WHERE clause.
+function applyDateRange(query, params, { startMs, endMs }) {
+  if (startMs !== null) {
+    query += ' AND date >= ?';
+    params.push(startMs);
+  }
+  if (endMs !== null) {
+    query += ' AND date < ?';
+    params.push(endMs);
+  }
+  return query;
+}
+
 // Get hourly report for specific client
 router.get('/client/:clientId', (req, res) => {
   const clientId = parseInt(req.params.clientId);
@@ -18,6 +59,9 @@ router.get('/client/:clientId', (req, res) => {
   if (isNaN(clientId)) {
     return res.status(400).json({ error: 'Invalid client ID' });
   }
+  
+  const range = parseDateRange(req, res);
+  if (!range) return;
   
   const db = getDatabase();
   
@@ -36,12 +80,15 @@ router.get('/client/:clientId', (req, res) => {
       }
       
       // Get work entries for this client
-      db.all(
+      const params = [clientId, req.userEmail];
+      const query = applyDateRange(
         `SELECT id, hours, description, date, created_at, updated_at
          FROM work_entries 
-         WHERE client_id = ? AND user_email = ? 
-         ORDER BY date DESC`,
-        [clientId, req.userEmail],
+         WHERE client_id = ? AND user_email = ?`,
+        params, range
+      ) + ' ORDER BY date DESC';
+
+      db.all(query, params,
         (err, workEntries) => {
           if (err) {
             console.error('Database error:', err);
@@ -71,6 +118,9 @@ router.get('/export/csv/:clientId', (req, res) => {
     return res.status(400).json({ error: 'Invalid client ID' });
   }
   
+  const range = parseDateRange(req, res);
+  if (!range) return;
+  
   const db = getDatabase();
   
   // Verify client belongs to user and get data
@@ -88,12 +138,15 @@ router.get('/export/csv/:clientId', (req, res) => {
       }
       
       // Get work entries
-      db.all(
+      const params = [clientId, req.userEmail];
+      const query = applyDateRange(
         `SELECT hours, description, date, created_at
          FROM work_entries 
-         WHERE client_id = ? AND user_email = ? 
-         ORDER BY date DESC`,
-        [clientId, req.userEmail],
+         WHERE client_id = ? AND user_email = ?`,
+        params, range
+      ) + ' ORDER BY date DESC';
+
+      db.all(query, params,
         (err, workEntries) => {
           if (err) {
             console.error('Database error:', err);
@@ -154,6 +207,9 @@ router.get('/export/pdf/:clientId', (req, res) => {
     return res.status(400).json({ error: 'Invalid client ID' });
   }
   
+  const range = parseDateRange(req, res);
+  if (!range) return;
+  
   const db = getDatabase();
   
   // Verify client belongs to user and get data
@@ -171,12 +227,15 @@ router.get('/export/pdf/:clientId', (req, res) => {
       }
       
       // Get work entries
-      db.all(
+      const params = [clientId, req.userEmail];
+      const query = applyDateRange(
         `SELECT hours, description, date, created_at
          FROM work_entries 
-         WHERE client_id = ? AND user_email = ? 
-         ORDER BY date DESC`,
-        [clientId, req.userEmail],
+         WHERE client_id = ? AND user_email = ?`,
+        params, range
+      ) + ' ORDER BY date DESC';
+
+      db.all(query, params,
         (err, workEntries) => {
           if (err) {
             console.error('Database error:', err);

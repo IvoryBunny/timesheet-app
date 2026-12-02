@@ -438,4 +438,129 @@ describe('Report Routes', () => {
       );
     });
   });
+
+  describe('Date Range Filtering', () => {
+    const JAN_1_MS = Date.UTC(2024, 0, 1);
+    const FEB_1_MS = Date.UTC(2024, 1, 1);
+
+    beforeEach(() => {
+      mockDb.get.mockImplementation((query, params, callback) => {
+        callback(null, { id: 1, name: 'Test Client' });
+      });
+      mockDb.all.mockImplementation((query, params, callback) => {
+        callback(null, []);
+      });
+    });
+
+    test('should filter report entries by startDate and endDate', async () => {
+      const response = await request(app)
+        .get('/api/reports/client/1?startDate=2024-01-01&endDate=2024-01-31');
+
+      expect(response.status).toBe(200);
+      expect(mockDb.all).toHaveBeenCalledWith(
+        expect.stringMatching(/date >= \? AND date < \?/),
+        [1, 'test@example.com', JAN_1_MS, FEB_1_MS],
+        expect.any(Function)
+      );
+    });
+
+    test('should apply only startDate when endDate is omitted', async () => {
+      const response = await request(app)
+        .get('/api/reports/client/1?startDate=2024-01-01');
+
+      expect(response.status).toBe(200);
+      const [query, params] = mockDb.all.mock.calls[0];
+      expect(query).toContain('AND date >= ?');
+      expect(query).not.toContain('date < ?');
+      expect(params).toEqual([1, 'test@example.com', JAN_1_MS]);
+    });
+
+    test('should apply only endDate when startDate is omitted', async () => {
+      const response = await request(app)
+        .get('/api/reports/client/1?endDate=2024-01-31');
+
+      expect(response.status).toBe(200);
+      const [query, params] = mockDb.all.mock.calls[0];
+      expect(query).toContain('AND date < ?');
+      expect(query).not.toContain('date >= ?');
+      expect(params).toEqual([1, 'test@example.com', FEB_1_MS]);
+    });
+
+    test('should not filter when no date params are provided', async () => {
+      const response = await request(app).get('/api/reports/client/1');
+
+      expect(response.status).toBe(200);
+      const [query, params] = mockDb.all.mock.calls[0];
+      expect(query).not.toContain('date >= ?');
+      expect(query).not.toContain('date < ?');
+      expect(params).toEqual([1, 'test@example.com']);
+    });
+
+    test('should return 400 for a non-ISO startDate', async () => {
+      const response = await request(app)
+        .get('/api/reports/client/1?startDate=not-a-date');
+
+      expect(response.status).toBe(400);
+      expect(response.body.error).toBe('Invalid date range');
+      expect(mockDb.get).not.toHaveBeenCalled();
+    });
+
+    test('should accept startDate equal to endDate as a single-day range', async () => {
+      const response = await request(app)
+        .get('/api/reports/client/1?startDate=2024-01-31&endDate=2024-01-31');
+
+      expect(response.status).toBe(200);
+      const [, params] = mockDb.all.mock.calls[0];
+      expect(params).toEqual([1, 'test@example.com', Date.UTC(2024, 0, 31), FEB_1_MS]);
+    });
+
+    test('should return 400 when startDate is after endDate', async () => {
+      const response = await request(app)
+        .get('/api/reports/client/1?startDate=2024-02-01&endDate=2024-01-01');
+
+      expect(response.status).toBe(400);
+      expect(response.body.error).toBe('startDate must be on or before endDate');
+      expect(mockDb.get).not.toHaveBeenCalled();
+    });
+
+    test('should apply date range to CSV export', async () => {
+      const csvWriter = require('csv-writer');
+      csvWriter.createObjectCsvWriter.mockReturnValue({
+        writeRecords: jest.fn().mockRejectedValue(new Error('Write failed'))
+      });
+
+      await request(app)
+        .get('/api/reports/export/csv/1?startDate=2024-01-01&endDate=2024-01-31');
+
+      expect(mockDb.all).toHaveBeenCalledWith(
+        expect.stringMatching(/date >= \? AND date < \?/),
+        [1, 'test@example.com', JAN_1_MS, FEB_1_MS],
+        expect.any(Function)
+      );
+    });
+
+    test('should apply date range to PDF export', async () => {
+      mockDb.all.mockImplementation((query, params, callback) => {
+        callback(new Error('Database error'), null);
+      });
+
+      await request(app)
+        .get('/api/reports/export/pdf/1?startDate=2024-01-01&endDate=2024-01-31');
+
+      expect(mockDb.all).toHaveBeenCalledWith(
+        expect.stringMatching(/date >= \? AND date < \?/),
+        [1, 'test@example.com', JAN_1_MS, FEB_1_MS],
+        expect.any(Function)
+      );
+    });
+
+    test('should return 400 on CSV export when startDate is after endDate', async () => {
+      const response = await request(app)
+        .get('/api/reports/export/csv/1?startDate=2024-02-01&endDate=2024-01-01');
+
+      expect(response.status).toBe(400);
+      expect(response.body.error).toBe('startDate must be on or before endDate');
+      expect(mockDb.get).not.toHaveBeenCalled();
+    });
+  });
 });

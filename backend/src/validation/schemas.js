@@ -32,10 +32,16 @@ const emailSchema = Joi.object({
   email: Joi.string().email().required()
 });
 
+const reportQuerySchema = Joi.object({
+  startDate: Joi.date().iso().optional(),
+  endDate: Joi.date().iso().optional()
+});
+
 module.exports = {
   clientSchema,
   workEntrySchema,
   updateWorkEntrySchema,
   updateClientSchema,
-  emailSchema
+  emailSchema,
+  reportQuerySchema
 };
