@@ -595,10 +595,11 @@ describe('Work Entry Routes', () => {
     };
 
     test('should duplicate work entry with today\'s date', async () => {
-      const today = new Date().toISOString().split('T')[0];
+      const todayStr = new Date().toISOString().split('T')[0];
+      const today = new Date(todayStr).getTime();
 
       mockDb.get.mockImplementation((query, params, callback) => {
-        if (query.includes('JOIN clients')) {
+        if (query.includes('client_name')) {
           callback(null, {
             id: 42,
             client_id: 2,
@@ -631,19 +632,19 @@ describe('Work Entry Routes', () => {
 
       expect(mockDb.get).toHaveBeenNthCalledWith(
         1,
-        expect.stringContaining('WHERE id = ? AND user_email = ?'),
+        expect.stringMatching(/JOIN clients[\s\S]*WHERE we\.id = \? AND we\.user_email = \?/),
         [1, 'test@example.com'],
         expect.any(Function)
       );
       expect(mockDb.run).toHaveBeenCalledWith(
         expect.stringContaining('INSERT INTO work_entries'),
-        [2, 'test@example.com', 4.5, 'Original work', today],
+        [2, 'test@example.com', 4.5, 'Original work', new Date(todayStr)],
         expect.any(Function)
       );
-      expect(mockDb.run.mock.calls[0][1][4]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(mockDb.run.mock.calls[0][1][4].toISOString().split('T')[0]).toBe(todayStr);
       expect(mockDb.get).toHaveBeenNthCalledWith(
         2,
-        expect.stringContaining('JOIN clients'),
+        expect.stringContaining('client_name'),
         [42, 'test@example.com'],
         expect.any(Function)
       );
@@ -711,7 +712,7 @@ describe('Work Entry Routes', () => {
 
     test('should handle error retrieving duplicated entry', async () => {
       mockDb.get.mockImplementation((query, params, callback) => {
-        if (query.includes('JOIN clients')) {
+        if (query.includes('client_name')) {
           callback(new Error('Retrieve failed'), null);
         } else {
           callback(null, sourceEntry);

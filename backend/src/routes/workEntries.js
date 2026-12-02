@@ -152,7 +152,10 @@ router.post('/:id/duplicate', (req, res, next) => {
     const db = getDatabase();
 
     db.get(
-      'SELECT client_id, user_email, hours, description FROM work_entries WHERE id = ? AND user_email = ?',
+      `SELECT we.client_id, we.user_email, we.hours, we.description
+       FROM work_entries we
+       JOIN clients c ON we.client_id = c.id AND c.user_email = we.user_email
+       WHERE we.id = ? AND we.user_email = ?`,
       [workEntryId, req.userEmail],
       (err, source) => {
         if (err) {
@@ -164,7 +167,8 @@ router.post('/:id/duplicate', (req, res, next) => {
           return res.status(404).json({ error: 'Work entry not found' });
         }
 
-        const today = new Date().toISOString().split('T')[0];
+        // Bind a Date like the create handler (Joi.date()) so stored dates sort consistently
+        const today = new Date(new Date().toISOString().split('T')[0]);
 
         db.run(
           'INSERT INTO work_entries (client_id, user_email, hours, description, date) VALUES (?, ?, ?, ?, ?)',
