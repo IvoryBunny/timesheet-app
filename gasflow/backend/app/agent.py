@@ -295,6 +295,7 @@ def run_assistant(
 
                 elif fn_name == "run_optimisation":
                     latest_run = execute_optimise(working_scenario)
+                    latest_comparison = None
                     steps.append(
                         AssistantStep(
                             stage="optimising",
