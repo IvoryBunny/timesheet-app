@@ -254,13 +254,14 @@ def run_assistant(
 
                 elif fn_name == "update_scenario_parameters":
                     changes: list[str] = []
+                    candidate = copy.deepcopy(working_scenario)
                     if args.get("scenario_name"):
-                        working_scenario.name = str(args["scenario_name"])
+                        candidate.name = str(args["scenario_name"])
                     for pu in args.get("pipeline_updates", []):
                         pid = pu["pipeline_id"]
-                        if pid not in working_scenario.pipelines:
+                        if pid not in candidate.pipelines:
                             raise ValueError(f"Unknown pipeline_id: {pid}")
-                        p_cfg = working_scenario.pipelines[pid]
+                        p_cfg = candidate.pipelines[pid]
                         if "base_capacity" in pu and pu["base_capacity"] is not None:
                             p_cfg.base_capacity = float(pu["base_capacity"])
                             changes.append(f"{pid} base_cap={p_cfg.base_capacity} TJ/d")
@@ -282,28 +283,28 @@ def run_assistant(
                     for du in args.get("demand_updates", []):
                         did = du["demand_id"]
                         yr = int(du["year"])
-                        if did not in working_scenario.demand:
+                        if did not in candidate.demand:
                             raise ValueError(f"Unknown demand_id: {did}")
-                        working_scenario.demand[did][yr] = float(du["value_tj_d"])
+                        candidate.demand[did][yr] = float(du["value_tj_d"])
                         changes.append(f"{did} {yr} demand={du['value_tj_d']} TJ/d")
 
                     for su in args.get("supply_updates", []):
                         sid = su["supply_id"]
                         yr = int(su["year"])
-                        if sid not in working_scenario.supply:
+                        if sid not in candidate.supply:
                             raise ValueError(f"Unknown supply_id: {sid}")
                         if "max_production" in su and su["max_production"] is not None:
-                            working_scenario.supply[sid].max_production[yr] = float(su["max_production"])
+                            candidate.supply[sid].max_production[yr] = float(su["max_production"])
                             changes.append(f"{sid} {yr} max_prod={su['max_production']} TJ/d")
                         if "cost" in su and su["cost"] is not None:
-                            working_scenario.supply[sid].cost[yr] = float(su["cost"])
+                            candidate.supply[sid].cost[yr] = float(su["cost"])
                             changes.append(f"{sid} {yr} cost=${su['cost']}/GJ")
 
                     for stu in args.get("storage_updates", []):
                         kid = stu["storage_id"]
-                        if kid not in working_scenario.storage:
+                        if kid not in candidate.storage:
                             raise ValueError(f"Unknown storage_id: {kid}")
-                        st_cfg = working_scenario.storage[kid]
+                        st_cfg = candidate.storage[kid]
                         for field in (
                             "max_inventory",
                             "min_inventory",
@@ -318,8 +319,9 @@ def run_assistant(
                                 setattr(st_cfg, field, float(stu[field]))
                                 changes.append(f"{kid} {field}={stu[field]}")
 
-                    working_scenario = ScenarioConfig.model_validate(working_scenario.model_dump())
-                    validate_scenario_against_network(working_scenario, network)
+                    validated = ScenarioConfig.model_validate(candidate.model_dump())
+                    validate_scenario_against_network(validated, network)
+                    working_scenario = validated
                     scenario_modified = True
                     steps.append(
                         AssistantStep(
