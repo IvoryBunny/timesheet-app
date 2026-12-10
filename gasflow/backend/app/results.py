@@ -144,6 +144,7 @@ def extract_results(
                 volume=round(vol, 4),
                 capacity=round(cap, 4),
                 base_capacity=round(p_cfg.base_capacity, 4),
+                expansion_capacity=round(p_cfg.expansion_capacity, 4),
                 expansion_active=exp_active,
                 expansion_planned=exp_planned,
                 commissioning_year=p_cfg.commissioning_year,

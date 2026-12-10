@@ -617,11 +617,7 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({
               <div className="mt-2 rounded bg-slate-50 px-2 py-1 text-[11px] text-slate-600">
                 Expansion:{" "}
                 <span className="font-mono font-medium">
-                  +{(inspectedPipeFlow.capacity - inspectedPipeFlow.base_capacity > 0
-                    ? inspectedPipeFlow.capacity - inspectedPipeFlow.base_capacity
-                    : 0
-                  ).toFixed(0)}{" "}
-                  TJ/d
+                  +{inspectedPipeFlow.expansion_capacity.toFixed(0)} TJ/d
                 </span>{" "}
                 from {inspectedPipeFlow.commissioning_year} (
                 {inspectedPipeFlow.expansion_active ? "active" : "pending"})

@@ -137,6 +137,7 @@ class PipelineFlowResult(BaseModel):
     volume: float
     capacity: float
     base_capacity: float
+    expansion_capacity: float = 0.0
     expansion_active: bool
     expansion_planned: bool
     commissioning_year: Optional[int]

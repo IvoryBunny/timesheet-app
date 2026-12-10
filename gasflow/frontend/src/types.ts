@@ -101,6 +101,7 @@ export interface PipelineFlowResult {
   volume: number;
   capacity: number;
   base_capacity: number;
+  expansion_capacity: number;
   expansion_active: boolean;
   expansion_planned: boolean;
   commissioning_year: number | null;
