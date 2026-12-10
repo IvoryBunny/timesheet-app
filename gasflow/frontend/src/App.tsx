@@ -177,7 +177,7 @@ export default function App() {
       ]);
       if (res.updated_scenario) {
         setScenario(res.updated_scenario);
-        setIsDirty(false);
+        setIsDirty(!res.optimisation_result);
       }
       if (res.optimisation_result) {
         setActiveRun(res.optimisation_result);
