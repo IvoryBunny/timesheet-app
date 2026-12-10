@@ -181,6 +181,12 @@ export default function App() {
       }
       if (res.optimisation_result) {
         setActiveRun(res.optimisation_result);
+        if (!res.optimisation_result.is_optimal) {
+          setComparison(null);
+          setError(res.optimisation_result.message);
+        } else {
+          setError(null);
+        }
       }
       if (res.comparison) {
         setComparison(res.comparison);
@@ -191,6 +197,8 @@ export default function App() {
       ) {
         const cmp = await compareRuns(baseRun.run_id, res.optimisation_result.run_id);
         setComparison(cmp);
+      } else if (res.optimisation_result?.is_optimal) {
+        setComparison(null);
       }
       return res;
     } catch (err) {
