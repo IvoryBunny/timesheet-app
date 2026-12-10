@@ -1,0 +1,238 @@
+{
+  "base": {
+    "id": "base",
+    "name": "Base Case (2027–2030)",
+    "description": "Reference East Coast outlook with gradual Gippsland and Cooper Basin decline, steady domestic demand, and existing transmission capacity. Highlights emerging MSP congestion from 2029.",
+    "unserved_penalty": 50.0,
+    "supply": {
+      "surat_bowen": {
+        "max_production": { "2027": 4050, "2028": 4100, "2029": 4150, "2030": 4200 },
+        "cost": { "2027": 8.20, "2028": 8.40, "2029": 8.60, "2030": 8.80 }
+      },
+      "cooper": {
+        "max_production": { "2027": 260, "2028": 245, "2029": 230, "2030": 215 },
+        "cost": { "2027": 9.10, "2028": 9.30, "2029": 9.50, "2030": 9.70 }
+      },
+      "otway": {
+        "max_production": { "2027": 220, "2028": 210, "2029": 200, "2030": 190 },
+        "cost": { "2027": 8.60, "2028": 8.80, "2029": 9.00, "2030": 9.20 }
+      },
+      "gippsland": {
+        "max_production": { "2027": 680, "2028": 560, "2029": 440, "2030": 350 },
+        "cost": { "2027": 7.80, "2028": 8.10, "2029": 8.50, "2030": 8.90 }
+      }
+    },
+    "demand": {
+      "gladstone_lng": { "2027": 3300, "2028": 3300, "2029": 3250, "2030": 3200 },
+      "brisbane": { "2027": 210, "2028": 215, "2029": 220, "2030": 225 },
+      "sydney": { "2027": 370, "2028": 390, "2029": 415, "2030": 435 },
+      "melbourne": { "2027": 530, "2028": 540, "2029": 550, "2030": 560 },
+      "adelaide": { "2027": 220, "2028": 225, "2029": 230, "2030": 235 },
+      "hobart": { "2027": 50, "2028": 50, "2029": 52, "2030": 52 }
+    },
+    "pipelines": {
+      "surat_wall": { "base_capacity": 4400, "tariff_fwd": 0.35, "tariff_bwd": 0.40, "expansion_capacity": 0, "commissioning_year": null },
+      "wall_gladstone": { "base_capacity": 3600, "tariff_fwd": 0.65, "tariff_bwd": 0.75, "expansion_capacity": 0, "commissioning_year": null },
+      "rbp": { "base_capacity": 300, "tariff_fwd": 0.85, "tariff_bwd": 0.95, "expansion_capacity": 0, "commissioning_year": null },
+      "swqp": { "base_capacity": 520, "tariff_fwd": 1.45, "tariff_bwd": 1.50, "expansion_capacity": 0, "commissioning_year": null },
+      "cooper_moomba": { "base_capacity": 400, "tariff_fwd": 0.30, "tariff_bwd": 0.35, "expansion_capacity": 0, "commissioning_year": null },
+      "msp": { "base_capacity": 320, "tariff_fwd": 1.35, "tariff_bwd": 1.40, "expansion_capacity": 0, "commissioning_year": null },
+      "map": { "base_capacity": 260, "tariff_fwd": 1.15, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "egp": { "base_capacity": 320, "tariff_fwd": 1.10, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "longford_melb": { "base_capacity": 750, "tariff_fwd": 0.55, "tariff_bwd": 0.65, "expansion_capacity": 0, "commissioning_year": null },
+      "swp_vic": { "base_capacity": 480, "tariff_fwd": 0.60, "tariff_bwd": 0.70, "expansion_capacity": 0, "commissioning_year": null },
+      "otway_iona": { "base_capacity": 320, "tariff_fwd": 0.45, "tariff_bwd": 0.55, "expansion_capacity": 0, "commissioning_year": null },
+      "sea_gas": { "base_capacity": 315, "tariff_fwd": 0.95, "tariff_bwd": 1.05, "expansion_capacity": 0, "commissioning_year": null },
+      "tgp": { "base_capacity": 120, "tariff_fwd": 1.40, "tariff_bwd": 1.50, "expansion_capacity": 0, "commissioning_year": null }
+    },
+    "storage": {
+      "iona": {
+        "max_inventory": 26000,
+        "min_inventory": 3000,
+        "initial_inventory": 15000,
+        "min_terminal_inventory": 6000,
+        "max_injection": 120,
+        "max_withdrawal": 200,
+        "injection_cost": 0.45,
+        "withdrawal_cost": 0.55
+      }
+    }
+  },
+  "demand_growth": {
+    "id": "demand_growth",
+    "name": "High Demand Growth",
+    "description": "Elevated domestic and gas-powered generation demand across Sydney (+15%), Melbourne (+12%), Brisbane (+10%), and Adelaide (+8%) as coal plants retire earlier.",
+    "unserved_penalty": 50.0,
+    "supply": {
+      "surat_bowen": {
+        "max_production": { "2027": 4050, "2028": 4100, "2029": 4150, "2030": 4200 },
+        "cost": { "2027": 8.20, "2028": 8.40, "2029": 8.60, "2030": 8.80 }
+      },
+      "cooper": {
+        "max_production": { "2027": 260, "2028": 245, "2029": 230, "2030": 215 },
+        "cost": { "2027": 9.10, "2028": 9.30, "2029": 9.50, "2030": 9.70 }
+      },
+      "otway": {
+        "max_production": { "2027": 220, "2028": 210, "2029": 200, "2030": 190 },
+        "cost": { "2027": 8.60, "2028": 8.80, "2029": 9.00, "2030": 9.20 }
+      },
+      "gippsland": {
+        "max_production": { "2027": 680, "2028": 560, "2029": 440, "2030": 350 },
+        "cost": { "2027": 7.80, "2028": 8.10, "2029": 8.50, "2030": 8.90 }
+      }
+    },
+    "demand": {
+      "gladstone_lng": { "2027": 3300, "2028": 3300, "2029": 3250, "2030": 3200 },
+      "brisbane": { "2027": 231, "2028": 237, "2029": 242, "2030": 248 },
+      "sydney": { "2027": 425, "2028": 449, "2029": 477, "2030": 500 },
+      "melbourne": { "2027": 594, "2028": 605, "2029": 616, "2030": 627 },
+      "adelaide": { "2027": 238, "2028": 243, "2029": 248, "2030": 254 },
+      "hobart": { "2027": 52, "2028": 52, "2029": 55, "2030": 55 }
+    },
+    "pipelines": {
+      "surat_wall": { "base_capacity": 4400, "tariff_fwd": 0.35, "tariff_bwd": 0.40, "expansion_capacity": 0, "commissioning_year": null },
+      "wall_gladstone": { "base_capacity": 3600, "tariff_fwd": 0.65, "tariff_bwd": 0.75, "expansion_capacity": 0, "commissioning_year": null },
+      "rbp": { "base_capacity": 300, "tariff_fwd": 0.85, "tariff_bwd": 0.95, "expansion_capacity": 0, "commissioning_year": null },
+      "swqp": { "base_capacity": 520, "tariff_fwd": 1.45, "tariff_bwd": 1.50, "expansion_capacity": 0, "commissioning_year": null },
+      "cooper_moomba": { "base_capacity": 400, "tariff_fwd": 0.30, "tariff_bwd": 0.35, "expansion_capacity": 0, "commissioning_year": null },
+      "msp": { "base_capacity": 320, "tariff_fwd": 1.35, "tariff_bwd": 1.40, "expansion_capacity": 0, "commissioning_year": null },
+      "map": { "base_capacity": 260, "tariff_fwd": 1.15, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "egp": { "base_capacity": 320, "tariff_fwd": 1.10, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "longford_melb": { "base_capacity": 750, "tariff_fwd": 0.55, "tariff_bwd": 0.65, "expansion_capacity": 0, "commissioning_year": null },
+      "swp_vic": { "base_capacity": 480, "tariff_fwd": 0.60, "tariff_bwd": 0.70, "expansion_capacity": 0, "commissioning_year": null },
+      "otway_iona": { "base_capacity": 320, "tariff_fwd": 0.45, "tariff_bwd": 0.55, "expansion_capacity": 0, "commissioning_year": null },
+      "sea_gas": { "base_capacity": 315, "tariff_fwd": 0.95, "tariff_bwd": 1.05, "expansion_capacity": 0, "commissioning_year": null },
+      "tgp": { "base_capacity": 120, "tariff_fwd": 1.40, "tariff_bwd": 1.50, "expansion_capacity": 0, "commissioning_year": null }
+    },
+    "storage": {
+      "iona": {
+        "max_inventory": 26000,
+        "min_inventory": 3000,
+        "initial_inventory": 15000,
+        "min_terminal_inventory": 6000,
+        "max_injection": 120,
+        "max_withdrawal": 200,
+        "injection_cost": 0.45,
+        "withdrawal_cost": 0.55
+      }
+    }
+  },
+  "pipeline_expansion": {
+    "id": "pipeline_expansion",
+    "name": "MSP & SWQP Expansion (2029)",
+    "description": "Exogenous pipeline augmentation adding +180 TJ/day on MSP and +120 TJ/day on SWQP from commissioning year 2029 to unlock northern gas flows south.",
+    "unserved_penalty": 50.0,
+    "supply": {
+      "surat_bowen": {
+        "max_production": { "2027": 4050, "2028": 4100, "2029": 4150, "2030": 4200 },
+        "cost": { "2027": 8.20, "2028": 8.40, "2029": 8.60, "2030": 8.80 }
+      },
+      "cooper": {
+        "max_production": { "2027": 260, "2028": 245, "2029": 230, "2030": 215 },
+        "cost": { "2027": 9.10, "2028": 9.30, "2029": 9.50, "2030": 9.70 }
+      },
+      "otway": {
+        "max_production": { "2027": 220, "2028": 210, "2029": 200, "2030": 190 },
+        "cost": { "2027": 8.60, "2028": 8.80, "2029": 9.00, "2030": 9.20 }
+      },
+      "gippsland": {
+        "max_production": { "2027": 680, "2028": 560, "2029": 440, "2030": 350 },
+        "cost": { "2027": 7.80, "2028": 8.10, "2029": 8.50, "2030": 8.90 }
+      }
+    },
+    "demand": {
+      "gladstone_lng": { "2027": 3300, "2028": 3300, "2029": 3250, "2030": 3200 },
+      "brisbane": { "2027": 210, "2028": 215, "2029": 220, "2030": 225 },
+      "sydney": { "2027": 370, "2028": 390, "2029": 415, "2030": 435 },
+      "melbourne": { "2027": 530, "2028": 540, "2029": 550, "2030": 560 },
+      "adelaide": { "2027": 220, "2028": 225, "2029": 230, "2030": 235 },
+      "hobart": { "2027": 50, "2028": 50, "2029": 52, "2030": 52 }
+    },
+    "pipelines": {
+      "surat_wall": { "base_capacity": 4400, "tariff_fwd": 0.35, "tariff_bwd": 0.40, "expansion_capacity": 0, "commissioning_year": null },
+      "wall_gladstone": { "base_capacity": 3600, "tariff_fwd": 0.65, "tariff_bwd": 0.75, "expansion_capacity": 0, "commissioning_year": null },
+      "rbp": { "base_capacity": 300, "tariff_fwd": 0.85, "tariff_bwd": 0.95, "expansion_capacity": 0, "commissioning_year": null },
+      "swqp": { "base_capacity": 520, "tariff_fwd": 1.45, "tariff_bwd": 1.50, "expansion_capacity": 120, "commissioning_year": 2029 },
+      "cooper_moomba": { "base_capacity": 400, "tariff_fwd": 0.30, "tariff_bwd": 0.35, "expansion_capacity": 0, "commissioning_year": null },
+      "msp": { "base_capacity": 320, "tariff_fwd": 1.35, "tariff_bwd": 1.40, "expansion_capacity": 180, "commissioning_year": 2029 },
+      "map": { "base_capacity": 260, "tariff_fwd": 1.15, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "egp": { "base_capacity": 320, "tariff_fwd": 1.10, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "longford_melb": { "base_capacity": 750, "tariff_fwd": 0.55, "tariff_bwd": 0.65, "expansion_capacity": 0, "commissioning_year": null },
+      "swp_vic": { "base_capacity": 480, "tariff_fwd": 0.60, "tariff_bwd": 0.70, "expansion_capacity": 0, "commissioning_year": null },
+      "otway_iona": { "base_capacity": 320, "tariff_fwd": 0.45, "tariff_bwd": 0.55, "expansion_capacity": 0, "commissioning_year": null },
+      "sea_gas": { "base_capacity": 315, "tariff_fwd": 0.95, "tariff_bwd": 1.05, "expansion_capacity": 0, "commissioning_year": null },
+      "tgp": { "base_capacity": 120, "tariff_fwd": 1.40, "tariff_bwd": 1.50, "expansion_capacity": 0, "commissioning_year": null }
+    },
+    "storage": {
+      "iona": {
+        "max_inventory": 26000,
+        "min_inventory": 3000,
+        "initial_inventory": 15000,
+        "min_terminal_inventory": 6000,
+        "max_injection": 120,
+        "max_withdrawal": 200,
+        "injection_cost": 0.45,
+        "withdrawal_cost": 0.55
+      }
+    }
+  },
+  "supply_disruption": {
+    "id": "supply_disruption",
+    "name": "Gippsland Supply Disruption",
+    "description": "Unplanned offshore production shortfall in the Gippsland Basin (-35% in 2028–2029), stressing southern storage and forcing north-to-south rerouting.",
+    "unserved_penalty": 50.0,
+    "supply": {
+      "surat_bowen": {
+        "max_production": { "2027": 4050, "2028": 4100, "2029": 4150, "2030": 4200 },
+        "cost": { "2027": 8.20, "2028": 8.40, "2029": 8.60, "2030": 8.80 }
+      },
+      "cooper": {
+        "max_production": { "2027": 260, "2028": 245, "2029": 230, "2030": 215 },
+        "cost": { "2027": 9.10, "2028": 9.30, "2029": 9.50, "2030": 9.70 }
+      },
+      "otway": {
+        "max_production": { "2027": 220, "2028": 210, "2029": 200, "2030": 190 },
+        "cost": { "2027": 8.60, "2028": 8.80, "2029": 9.00, "2030": 9.20 }
+      },
+      "gippsland": {
+        "max_production": { "2027": 680, "2028": 360, "2029": 285, "2030": 310 },
+        "cost": { "2027": 7.80, "2028": 8.10, "2029": 8.50, "2030": 8.90 }
+      }
+    },
+    "demand": {
+      "gladstone_lng": { "2027": 3300, "2028": 3300, "2029": 3250, "2030": 3200 },
+      "brisbane": { "2027": 210, "2028": 215, "2029": 220, "2030": 225 },
+      "sydney": { "2027": 370, "2028": 390, "2029": 415, "2030": 435 },
+      "melbourne": { "2027": 530, "2028": 540, "2029": 550, "2030": 560 },
+      "adelaide": { "2027": 220, "2028": 225, "2029": 230, "2030": 235 },
+      "hobart": { "2027": 50, "2028": 50, "2029": 52, "2030": 52 }
+    },
+    "pipelines": {
+      "surat_wall": { "base_capacity": 4400, "tariff_fwd": 0.35, "tariff_bwd": 0.40, "expansion_capacity": 0, "commissioning_year": null },
+      "wall_gladstone": { "base_capacity": 3600, "tariff_fwd": 0.65, "tariff_bwd": 0.75, "expansion_capacity": 0, "commissioning_year": null },
+      "rbp": { "base_capacity": 300, "tariff_fwd": 0.85, "tariff_bwd": 0.95, "expansion_capacity": 0, "commissioning_year": null },
+      "swqp": { "base_capacity": 520, "tariff_fwd": 1.45, "tariff_bwd": 1.50, "expansion_capacity": 0, "commissioning_year": null },
+      "cooper_moomba": { "base_capacity": 400, "tariff_fwd": 0.30, "tariff_bwd": 0.35, "expansion_capacity": 0, "commissioning_year": null },
+      "msp": { "base_capacity": 320, "tariff_fwd": 1.35, "tariff_bwd": 1.40, "expansion_capacity": 0, "commissioning_year": null },
+      "map": { "base_capacity": 260, "tariff_fwd": 1.15, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "egp": { "base_capacity": 320, "tariff_fwd": 1.10, "tariff_bwd": 1.20, "expansion_capacity": 0, "commissioning_year": null },
+      "longford_melb": { "base_capacity": 750, "tariff_fwd": 0.55, "tariff_bwd": 0.65, "expansion_capacity": 0, "commissioning_year": null },
+      "swp_vic": { "base_capacity": 480, "tariff_fwd": 0.60, "tariff_bwd": 0.70, "expansion_capacity": 0, "commissioning_year": null },
+      "otway_iona": { "base_capacity": 320, "tariff_fwd": 0.45, "tariff_bwd": 0.55, "expansion_capacity": 0, "commissioning_year": null },
+      "sea_gas": { "base_capacity": 315, "tariff_fwd": 0.95, "tariff_bwd": 1.05, "expansion_capacity": 0, "commissioning_year": null },
+      "tgp": { "base_capacity": 120, "tariff_fwd": 1.40, "tariff_bwd": 1.50, "expansion_capacity": 0, "commissioning_year": null }
+    },
+    "storage": {
+      "iona": {
+        "max_inventory": 26000,
+        "min_inventory": 3000,
+        "initial_inventory": 15000,
+        "min_terminal_inventory": 6000,
+        "max_injection": 120,
+        "max_withdrawal": 200,
+        "injection_cost": 0.45,
+        "withdrawal_cost": 0.55
+      }
+    }
+  }
+}
