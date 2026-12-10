@@ -90,6 +90,24 @@ TOOLS = [
                             "required": ["supply_id", "year"],
                         },
                     },
+                    "storage_updates": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "storage_id": {"type": "string"},
+                                "max_inventory": {"type": "number"},
+                                "min_inventory": {"type": "number"},
+                                "initial_inventory": {"type": "number"},
+                                "min_terminal_inventory": {"type": "number"},
+                                "max_injection": {"type": "number"},
+                                "max_withdrawal": {"type": "number"},
+                                "injection_cost": {"type": "number"},
+                                "withdrawal_cost": {"type": "number"},
+                            },
+                            "required": ["storage_id"],
+                        },
+                    },
                 },
                 "required": [],
             },
@@ -280,6 +298,25 @@ def run_assistant(
                         if "cost" in su and su["cost"] is not None:
                             working_scenario.supply[sid].cost[yr] = float(su["cost"])
                             changes.append(f"{sid} {yr} cost=${su['cost']}/GJ")
+
+                    for stu in args.get("storage_updates", []):
+                        kid = stu["storage_id"]
+                        if kid not in working_scenario.storage:
+                            raise ValueError(f"Unknown storage_id: {kid}")
+                        st_cfg = working_scenario.storage[kid]
+                        for field in (
+                            "max_inventory",
+                            "min_inventory",
+                            "initial_inventory",
+                            "min_terminal_inventory",
+                            "max_injection",
+                            "max_withdrawal",
+                            "injection_cost",
+                            "withdrawal_cost",
+                        ):
+                            if field in stu and stu[field] is not None:
+                                setattr(st_cfg, field, float(stu[field]))
+                                changes.append(f"{kid} {field}={stu[field]}")
 
                     working_scenario = ScenarioConfig.model_validate(working_scenario.model_dump())
                     validate_scenario_against_network(working_scenario, network)
