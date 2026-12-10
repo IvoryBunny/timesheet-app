@@ -150,8 +150,14 @@ export default function App() {
   const handleReset = () => {
     if (!presetSnapshot) return;
     setScenario(presetSnapshot);
-    setIsDirty(false);
     setError(null);
+    if (activeScenarioId === "base" && baseRun && baseRun.is_optimal) {
+      setActiveRun(baseRun);
+      setComparison(null);
+      setIsDirty(false);
+    } else {
+      void executeAndCompare(presetSnapshot, baseRun);
+    }
   };
 
   const handleAssistantSend = async (message: string) => {
