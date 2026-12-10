@@ -80,7 +80,7 @@ def execute_optimise(scenario: ScenarioConfig) -> OptimiseResponse:
         is_optimal=outcome.is_optimal,
         solve_time_ms=outcome.solve_time_ms,
         message=outcome.message,
-        scenario=scenario,
+        scenario=scenario.model_copy(deep=True),
         kpis=kpis,
         years=years_res,
     )
