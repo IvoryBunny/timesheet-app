@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #f8f7f4;
+    color: #0f172a;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+@keyframes gasFlowDash {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-animated {
+  stroke-dasharray: 6 8;
+  animation: gasFlowDash 1.4s linear infinite;
+}
+
+.flow-animated-fast {
+  stroke-dasharray: 6 8;
+  animation: gasFlowDash 0.85s linear infinite;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

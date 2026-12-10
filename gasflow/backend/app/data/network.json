@@ -1,0 +1,270 @@
+{
+  "years": [2027, 2028, 2029, 2030],
+  "days_per_year": {
+    "2027": 365,
+    "2028": 366,
+    "2029": 365,
+    "2030": 365
+  },
+  "units": {
+    "flow": "TJ/day",
+    "inventory": "TJ",
+    "price": "AUD/GJ",
+    "cost": "AUD"
+  },
+  "nodes": [
+    {
+      "id": "surat_bowen",
+      "name": "Surat/Bowen Basin",
+      "short_name": "Surat/Bowen",
+      "type": "basin",
+      "state": "QLD",
+      "x": 440,
+      "y": 145,
+      "description": "Coal seam gas production region in southern and central Queensland."
+    },
+    {
+      "id": "cooper",
+      "name": "Cooper Basin",
+      "short_name": "Cooper",
+      "type": "basin",
+      "state": "SA/QLD",
+      "x": 235,
+      "y": 215,
+      "description": "Conventional and tight onshore gas basin straddling SA and QLD."
+    },
+    {
+      "id": "otway",
+      "name": "Otway Basin",
+      "short_name": "Otway",
+      "type": "basin",
+      "state": "VIC",
+      "x": 265,
+      "y": 565,
+      "description": "Offshore and onshore southern gas basin supplying Victoria and South Australia."
+    },
+    {
+      "id": "gippsland",
+      "name": "Gippsland Basin",
+      "short_name": "Gippsland",
+      "type": "basin",
+      "state": "VIC",
+      "x": 505,
+      "y": 540,
+      "description": "Legacy Bass Strait offshore gas basin undergoing structural production decline."
+    },
+    {
+      "id": "wallumbilla",
+      "name": "Wallumbilla Hub",
+      "short_name": "Wallumbilla",
+      "type": "hub",
+      "state": "QLD",
+      "x": 445,
+      "y": 240,
+      "description": "Primary Queensland gas supply hub linking Surat/Bowen, Gladstone LNG, Brisbane, and SWQP."
+    },
+    {
+      "id": "moomba",
+      "name": "Moomba Hub",
+      "short_name": "Moomba",
+      "type": "hub",
+      "state": "SA",
+      "x": 255,
+      "y": 310,
+      "description": "Central processing and transmission hub connecting northern gas to NSW and SA."
+    },
+    {
+      "id": "gladstone_lng",
+      "name": "Gladstone LNG",
+      "short_name": "Gladstone LNG",
+      "type": "demand",
+      "state": "QLD",
+      "x": 575,
+      "y": 130,
+      "description": "Aggregated LNG export liquefaction demand on Curtis Island (GLNG, APLNG, QCLNG)."
+    },
+    {
+      "id": "brisbane",
+      "name": "Brisbane",
+      "short_name": "Brisbane",
+      "type": "demand",
+      "state": "QLD",
+      "x": 595,
+      "y": 235,
+      "description": "South-East Queensland residential, commercial, industrial, and gas-powered generation demand."
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "short_name": "Sydney",
+      "type": "demand",
+      "state": "NSW",
+      "x": 545,
+      "y": 415,
+      "description": "New South Wales and ACT demand centre supplied via MSP and EGP."
+    },
+    {
+      "id": "melbourne",
+      "name": "Melbourne",
+      "short_name": "Melbourne",
+      "type": "demand",
+      "state": "VIC",
+      "x": 415,
+      "y": 535,
+      "description": "Victorian demand centre with high winter heating and commercial gas load."
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide",
+      "short_name": "Adelaide",
+      "type": "demand",
+      "state": "SA",
+      "x": 185,
+      "y": 455,
+      "description": "South Australian demand centre with substantial gas-powered generation."
+    },
+    {
+      "id": "hobart",
+      "name": "Hobart",
+      "short_name": "Hobart",
+      "type": "demand",
+      "state": "TAS",
+      "x": 445,
+      "y": 645,
+      "description": "Tasmanian industrial and urban gas demand supplied via the Tasmanian Gas Pipeline."
+    },
+    {
+      "id": "iona",
+      "name": "Iona Storage",
+      "short_name": "Iona",
+      "type": "storage",
+      "state": "VIC",
+      "x": 325,
+      "y": 515,
+      "description": "Underground depleted-reservoir gas storage facility in south-western Victoria."
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "surat_wall",
+      "name": "Surat Gathering Link",
+      "short_name": "Surat Link",
+      "from_node": "surat_bowen",
+      "to_node": "wallumbilla",
+      "is_major": false
+    },
+    {
+      "id": "wall_gladstone",
+      "name": "Wallumbilla–Gladstone LNG Link",
+      "short_name": "LNG Link",
+      "from_node": "wallumbilla",
+      "to_node": "gladstone_lng",
+      "is_major": false
+    },
+    {
+      "id": "rbp",
+      "name": "Roma to Brisbane Pipeline",
+      "short_name": "RBP",
+      "from_node": "wallumbilla",
+      "to_node": "brisbane",
+      "is_major": true
+    },
+    {
+      "id": "swqp",
+      "name": "South West Queensland Pipeline",
+      "short_name": "SWQP",
+      "from_node": "wallumbilla",
+      "to_node": "moomba",
+      "is_major": true
+    },
+    {
+      "id": "cooper_moomba",
+      "name": "Cooper Gathering Link",
+      "short_name": "Cooper Link",
+      "from_node": "cooper",
+      "to_node": "moomba",
+      "is_major": false
+    },
+    {
+      "id": "msp",
+      "name": "Moomba to Sydney Pipeline",
+      "short_name": "MSP",
+      "from_node": "moomba",
+      "to_node": "sydney",
+      "is_major": true
+    },
+    {
+      "id": "map",
+      "name": "Moomba to Adelaide Pipeline",
+      "short_name": "MAP",
+      "from_node": "moomba",
+      "to_node": "adelaide",
+      "is_major": true
+    },
+    {
+      "id": "egp",
+      "name": "Eastern Gas Pipeline",
+      "short_name": "EGP",
+      "from_node": "gippsland",
+      "to_node": "sydney",
+      "is_major": true
+    },
+    {
+      "id": "longford_melb",
+      "name": "Longford–Melbourne Link",
+      "short_name": "Longford",
+      "from_node": "gippsland",
+      "to_node": "melbourne",
+      "is_major": false
+    },
+    {
+      "id": "swp_vic",
+      "name": "South West Pipeline",
+      "short_name": "SWP",
+      "from_node": "iona",
+      "to_node": "melbourne",
+      "is_major": true
+    },
+    {
+      "id": "otway_iona",
+      "name": "Otway–Iona Link",
+      "short_name": "Otway Link",
+      "from_node": "otway",
+      "to_node": "iona",
+      "is_major": false
+    },
+    {
+      "id": "sea_gas",
+      "name": "SEA Gas Pipeline",
+      "short_name": "SEA Gas",
+      "from_node": "iona",
+      "to_node": "adelaide",
+      "is_major": true
+    },
+    {
+      "id": "tgp",
+      "name": "Tasmanian Gas Pipeline",
+      "short_name": "TGP",
+      "from_node": "gippsland",
+      "to_node": "hobart",
+      "is_major": true
+    }
+  ],
+  "supply_sources": [
+    { "id": "surat_bowen", "name": "Surat/Bowen Basin", "node": "surat_bowen" },
+    { "id": "cooper", "name": "Cooper Basin", "node": "cooper" },
+    { "id": "otway", "name": "Otway Basin", "node": "otway" },
+    { "id": "gippsland", "name": "Gippsland Basin", "node": "gippsland" }
+  ],
+  "demand_centres": [
+    { "id": "gladstone_lng", "name": "Gladstone LNG", "node": "gladstone_lng" },
+    { "id": "brisbane", "name": "Brisbane", "node": "brisbane" },
+    { "id": "sydney", "name": "Sydney", "node": "sydney" },
+    { "id": "melbourne", "name": "Melbourne", "node": "melbourne" },
+    { "id": "adelaide", "name": "Adelaide", "node": "adelaide" },
+    { "id": "hobart", "name": "Hobart", "node": "hobart" }
+  ],
+  "storage_facilities": [
+    { "id": "iona", "name": "Iona Underground Storage", "node": "iona" }
+  ]
+}
